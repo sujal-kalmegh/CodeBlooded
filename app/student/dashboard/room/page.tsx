@@ -3,7 +3,11 @@
 import { useEffect, useState } from "react"
 import { useAuth } from "@/contexts/auth-context"
 import { db } from "@/lib/firebase"
+<<<<<<< HEAD
 import { collection, query, where, onSnapshot, doc, getDoc } from "firebase/firestore"
+=======
+import { collection, query, where, getDocs, doc, getDoc } from "firebase/firestore"
+>>>>>>> fc84a3a1c2e0b6a753f8209b6b9c9e8516de6970
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Building2, Users, Layers, Loader2 } from "lucide-react"
@@ -18,6 +22,7 @@ export default function MyRoomPage() {
   useEffect(() => {
     if (!userData?.uid) return
 
+<<<<<<< HEAD
     // Real-time listener for room where current user is an occupant
     const roomsQuery = query(
       collection(db, "rooms"),
@@ -54,6 +59,44 @@ export default function MyRoomPage() {
     })
 
     return () => unsubscribe()
+=======
+    const fetchRoomData = async () => {
+      try {
+        // Find room where current user is an occupant
+        const roomsQuery = query(
+          collection(db, "rooms"),
+          where("occupants", "array-contains", userData.uid)
+        )
+        const roomSnapshot = await getDocs(roomsQuery)
+
+        if (!roomSnapshot.empty) {
+          const roomDoc = roomSnapshot.docs[0]
+          const roomData = { id: roomDoc.id, ...roomDoc.data() } as Room
+          setRoom(roomData)
+
+          // Fetch roommate details
+          const roommatePromises = roomData.occupants
+            .filter((id) => id !== userData.uid)
+            .map(async (studentId) => {
+              const studentDoc = await getDoc(doc(db, "students", studentId))
+              if (studentDoc.exists()) {
+                return { ...studentDoc.data(), uid: studentId } as Student & { uid: string }
+              }
+              return null
+            })
+
+          const roommatesData = await Promise.all(roommatePromises)
+          setRoommates(roommatesData.filter(Boolean) as Student[])
+        }
+      } catch (error) {
+        console.error("Error fetching room data:", error)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchRoomData()
+>>>>>>> fc84a3a1c2e0b6a753f8209b6b9c9e8516de6970
   }, [userData?.uid])
 
   if (loading) {

@@ -3,7 +3,11 @@
 import { useEffect, useState } from "react"
 import { useAuth } from "@/contexts/auth-context"
 import { db } from "@/lib/firebase"
+<<<<<<< HEAD
 import { collection, query, where, onSnapshot } from "firebase/firestore"
+=======
+import { collection, query, where, onSnapshot, orderBy } from "firebase/firestore"
+>>>>>>> fc84a3a1c2e0b6a753f8209b6b9c9e8516de6970
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { DoorOpen, MessageSquareWarning, Building2 } from "lucide-react"
@@ -18,6 +22,7 @@ export default function StudentDashboard() {
   useEffect(() => {
     if (!userData?.uid) return
 
+<<<<<<< HEAD
     // Subscribe to gate passes (no orderBy to avoid composite index requirement)
     const gatePassQuery = query(
       collection(db, "gatepasses"),
@@ -53,6 +58,33 @@ export default function StudentDashboard() {
         const bTime = b.createdAt?.toDate?.()?.getTime() || 0
         return bTime - aTime
       })
+=======
+    // Subscribe to gate passes
+    const gatePassQuery = query(
+      collection(db, "gatepasses"),
+      where("studentId", "==", userData.uid),
+      orderBy("createdAt", "desc")
+    )
+    const unsubGatePasses = onSnapshot(gatePassQuery, (snapshot) => {
+      const passes = snapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      })) as GatePass[]
+      setGatePasses(passes)
+    })
+
+    // Subscribe to complaints
+    const complaintsQuery = query(
+      collection(db, "complaints"),
+      where("studentId", "==", userData.uid),
+      orderBy("createdAt", "desc")
+    )
+    const unsubComplaints = onSnapshot(complaintsQuery, (snapshot) => {
+      const comp = snapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      })) as Complaint[]
+>>>>>>> fc84a3a1c2e0b6a753f8209b6b9c9e8516de6970
       setComplaints(comp)
     })
 

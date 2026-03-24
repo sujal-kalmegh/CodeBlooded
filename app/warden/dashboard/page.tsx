@@ -2,7 +2,20 @@
 
 import { useEffect, useState } from "react"
 import { db } from "@/lib/firebase"
+<<<<<<< HEAD
 import { collection, onSnapshot, doc, updateDoc, getDoc } from "firebase/firestore"
+=======
+import {
+  collection,
+  query,
+  where,
+  onSnapshot,
+  orderBy,
+  doc,
+  updateDoc,
+  Timestamp,
+} from "firebase/firestore"
+>>>>>>> fc84a3a1c2e0b6a753f8209b6b9c9e8516de6970
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -19,6 +32,7 @@ export default function WardenGatePassesPage() {
   const [rejectNote, setRejectNote] = useState("")
 
   useEffect(() => {
+<<<<<<< HEAD
     // Subscribe to ALL gate passes and filter client-side to avoid composite index requirement
     const unsubscribe = onSnapshot(collection(db, "gatepasses"), (snapshot) => {
       const allPasses = snapshot.docs.map((docSnap) => ({
@@ -57,6 +71,47 @@ export default function WardenGatePassesPage() {
     })
 
     return () => unsubscribe()
+=======
+    // Subscribe to pending gate passes
+    const pendingQuery = query(
+      collection(db, "gatepasses"),
+      where("status", "==", "pending"),
+      orderBy("createdAt", "asc")
+    )
+    const unsubPending = onSnapshot(pendingQuery, (snapshot) => {
+      const passes = snapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      })) as GatePass[]
+      setPendingPasses(passes)
+    })
+
+    // Subscribe to today's processed passes
+    const today = new Date()
+    today.setHours(0, 0, 0, 0)
+    const todayQuery = query(
+      collection(db, "gatepasses"),
+      where("status", "in", ["approved", "rejected"]),
+      orderBy("createdAt", "desc")
+    )
+    const unsubToday = onSnapshot(todayQuery, (snapshot) => {
+      const passes = snapshot.docs
+        .map((doc) => ({
+          id: doc.id,
+          ...doc.data(),
+        }))
+        .filter((pass) => {
+          const createdAt = (pass as GatePass).createdAt?.toDate?.()
+          return createdAt && createdAt >= today
+        }) as GatePass[]
+      setTodayPasses(passes)
+    })
+
+    return () => {
+      unsubPending()
+      unsubToday()
+    }
+>>>>>>> fc84a3a1c2e0b6a753f8209b6b9c9e8516de6970
   }, [])
 
   const handleApprove = async (pass: GatePass) => {
@@ -69,7 +124,13 @@ export default function WardenGatePassesPage() {
       })
 
       // Send SMS notification
+<<<<<<< HEAD
       const studentDoc = await getDoc(doc(db, "students", pass.studentId))
+=======
+      const studentDoc = await import("firebase/firestore").then(({ getDoc, doc: docRef }) =>
+        getDoc(docRef(db, "students", pass.studentId))
+      )
+>>>>>>> fc84a3a1c2e0b6a753f8209b6b9c9e8516de6970
       
       if (studentDoc.exists()) {
         const studentData = studentDoc.data()
@@ -112,7 +173,13 @@ export default function WardenGatePassesPage() {
       })
 
       // Send SMS notification
+<<<<<<< HEAD
       const studentDoc = await getDoc(doc(db, "students", pass.studentId))
+=======
+      const studentDoc = await import("firebase/firestore").then(({ getDoc, doc: docRef }) =>
+        getDoc(docRef(db, "students", pass.studentId))
+      )
+>>>>>>> fc84a3a1c2e0b6a753f8209b6b9c9e8516de6970
 
       if (studentDoc.exists()) {
         const studentData = studentDoc.data()

@@ -10,6 +10,11 @@ import {
   arrayUnion,
   arrayRemove,
   getDoc,
+<<<<<<< HEAD
+=======
+  query,
+  orderBy,
+>>>>>>> fc84a3a1c2e0b6a753f8209b6b9c9e8516de6970
 } from "firebase/firestore"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -41,6 +46,7 @@ export default function WardenRoomsPage() {
   const [isProcessing, setIsProcessing] = useState(false)
 
   useEffect(() => {
+<<<<<<< HEAD
     const unsubscribe = onSnapshot(collection(db, "rooms"), async (snapshot) => {
       const roomsData = await Promise.all(
         snapshot.docs.map(async (roomDoc) => {
@@ -49,6 +55,16 @@ export default function WardenRoomsPage() {
           const occupants = data.occupants || []
           const occupantDetails = await Promise.all(
             occupants.map(async (uid) => {
+=======
+    const roomsQuery = query(collection(db, "rooms"), orderBy("roomNumber", "asc"))
+
+    const unsubscribe = onSnapshot(roomsQuery, async (snapshot) => {
+      const roomsData = await Promise.all(
+        snapshot.docs.map(async (roomDoc) => {
+          const data = roomDoc.data() as Room
+          const occupantDetails = await Promise.all(
+            (data.occupants || []).map(async (uid) => {
+>>>>>>> fc84a3a1c2e0b6a753f8209b6b9c9e8516de6970
               const studentDoc = await getDoc(doc(db, "students", uid))
               if (studentDoc.exists()) {
                 return { uid, ...studentDoc.data() } as Student & { uid: string }
@@ -60,14 +76,20 @@ export default function WardenRoomsPage() {
           return {
             id: roomDoc.id,
             ...data,
+<<<<<<< HEAD
             occupants, // Ensure occupants is always defined
+=======
+>>>>>>> fc84a3a1c2e0b6a753f8209b6b9c9e8516de6970
             occupantDetails: occupantDetails.filter(Boolean) as (Student & { uid: string })[],
           }
         })
       )
 
+<<<<<<< HEAD
       // Sort client-side by room number
       roomsData.sort((a, b) => a.roomNumber.localeCompare(b.roomNumber))
+=======
+>>>>>>> fc84a3a1c2e0b6a753f8209b6b9c9e8516de6970
       setRooms(roomsData)
       setLoading(false)
     })
@@ -75,6 +97,7 @@ export default function WardenRoomsPage() {
     return () => unsubscribe()
   }, [])
 
+<<<<<<< HEAD
   // Keep selectedRoom in sync with rooms data
   useEffect(() => {
     if (selectedRoom && isManageOpen) {
@@ -85,6 +108,8 @@ export default function WardenRoomsPage() {
     }
   }, [rooms, selectedRoom?.id, isManageOpen])
 
+=======
+>>>>>>> fc84a3a1c2e0b6a753f8209b6b9c9e8516de6970
   const handleAddStudent = async () => {
     if (!selectedRoom?.id || !studentId.trim()) {
       toast.error("Please enter a student ID")
@@ -103,15 +128,23 @@ export default function WardenRoomsPage() {
       }
 
       // Check if room is full
+<<<<<<< HEAD
       const occupants = selectedRoom.occupants || []
       if (occupants.length >= selectedRoom.capacity) {
+=======
+      if (selectedRoom.occupants.length >= selectedRoom.capacity) {
+>>>>>>> fc84a3a1c2e0b6a753f8209b6b9c9e8516de6970
         toast.error("Room is at full capacity")
         setIsProcessing(false)
         return
       }
 
       // Check if student already in room
+<<<<<<< HEAD
       if (occupants.includes(studentId)) {
+=======
+      if (selectedRoom.occupants.includes(studentId)) {
+>>>>>>> fc84a3a1c2e0b6a753f8209b6b9c9e8516de6970
         toast.error("Student already in this room")
         setIsProcessing(false)
         return
@@ -161,8 +194,13 @@ export default function WardenRoomsPage() {
   }
 
   const totalRooms = rooms.length
+<<<<<<< HEAD
   const totalOccupied = rooms.reduce((acc, room) => acc + (room.occupants?.length || 0), 0)
   const totalCapacity = rooms.reduce((acc, room) => acc + (room.capacity || 0), 0)
+=======
+  const totalOccupied = rooms.reduce((acc, room) => acc + room.occupants.length, 0)
+  const totalCapacity = rooms.reduce((acc, room) => acc + room.capacity, 0)
+>>>>>>> fc84a3a1c2e0b6a753f8209b6b9c9e8516de6970
   const totalVacant = totalCapacity - totalOccupied
 
   if (loading) {
@@ -235,8 +273,13 @@ export default function WardenRoomsPage() {
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {rooms.map((room) => {
+<<<<<<< HEAD
                 const occupants = room.occupants || []
                 const hasVacancy = occupants.length < (room.capacity || 0)
+=======
+                const isFull = room.occupants.length >= room.capacity
+                const hasVacancy = room.occupants.length < room.capacity
+>>>>>>> fc84a3a1c2e0b6a753f8209b6b9c9e8516de6970
 
                 return (
                   <div
@@ -261,7 +304,11 @@ export default function WardenRoomsPage() {
                             : "bg-red-100 text-red-800"
                         }
                       >
+<<<<<<< HEAD
                         {occupants.length}/{room.capacity || 0}
+=======
+                        {room.occupants.length}/{room.capacity}
+>>>>>>> fc84a3a1c2e0b6a753f8209b6b9c9e8516de6970
                       </Badge>
                     </div>
 

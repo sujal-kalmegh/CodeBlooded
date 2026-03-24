@@ -8,6 +8,10 @@ import {
   query,
   where,
   onSnapshot,
+<<<<<<< HEAD
+=======
+  orderBy,
+>>>>>>> fc84a3a1c2e0b6a753f8209b6b9c9e8516de6970
   addDoc,
   serverTimestamp,
 } from "firebase/firestore"
@@ -45,6 +49,7 @@ export default function GatePassPage() {
 
     const q = query(
       collection(db, "gatepasses"),
+<<<<<<< HEAD
       where("studentId", "==", userData.uid)
     )
 
@@ -59,6 +64,17 @@ export default function GatePassPage() {
         const bTime = b.createdAt?.toDate?.()?.getTime() || 0
         return bTime - aTime
       })
+=======
+      where("studentId", "==", userData.uid),
+      orderBy("createdAt", "desc")
+    )
+
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      const passes = snapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      })) as GatePass[]
+>>>>>>> fc84a3a1c2e0b6a753f8209b6b9c9e8516de6970
       setGatePasses(passes)
     })
 

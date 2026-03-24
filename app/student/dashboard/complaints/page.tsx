@@ -8,6 +8,10 @@ import {
   query,
   where,
   onSnapshot,
+<<<<<<< HEAD
+=======
+  orderBy,
+>>>>>>> fc84a3a1c2e0b6a753f8209b6b9c9e8516de6970
   addDoc,
   serverTimestamp,
   Timestamp,
@@ -44,6 +48,7 @@ export default function ComplaintsPage() {
 
     const q = query(
       collection(db, "complaints"),
+<<<<<<< HEAD
       where("studentId", "==", userData.uid)
     )
 
@@ -58,6 +63,17 @@ export default function ComplaintsPage() {
         const bTime = b.createdAt?.toDate?.()?.getTime() || 0
         return bTime - aTime
       })
+=======
+      where("studentId", "==", userData.uid),
+      orderBy("createdAt", "desc")
+    )
+
+    const unsubscribe = onSnapshot(q, (snapshot) => {
+      const comp = snapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      })) as Complaint[]
+>>>>>>> fc84a3a1c2e0b6a753f8209b6b9c9e8516de6970
       setComplaints(comp)
     })
 

@@ -1,5 +1,8 @@
 import { NextRequest, NextResponse } from "next/server"
+<<<<<<< HEAD
 import twilio from "twilio"
+=======
+>>>>>>> fc84a3a1c2e0b6a753f8209b6b9c9e8516de6970
 
 interface SMSRequestBody {
   phone: string
@@ -21,6 +24,7 @@ export async function POST(request: NextRequest) {
       )
     }
 
+<<<<<<< HEAD
     // Clean and validate phone number
     let cleanPhone = phone.replace(/\D/g, "")
     
@@ -29,6 +33,15 @@ export async function POST(request: NextRequest) {
       cleanPhone = `+91${cleanPhone}`
     } else if (!cleanPhone.startsWith("+")) {
       cleanPhone = `+${cleanPhone}`
+=======
+    // Validate phone number (10 digits)
+    const cleanPhone = phone.replace(/\D/g, "")
+    if (cleanPhone.length !== 10) {
+      return NextResponse.json(
+        { error: "Invalid phone number" },
+        { status: 400 }
+      )
+>>>>>>> fc84a3a1c2e0b6a753f8209b6b9c9e8516de6970
     }
 
     let message: string
@@ -58,6 +71,7 @@ export async function POST(request: NextRequest) {
       message = `HostelSync: Gate pass request by your ward ${studentName} was not approved. Contact warden for details.`
     }
 
+<<<<<<< HEAD
     const accountSid = process.env.TWILIO_ACCOUNT_SID
     const authToken = process.env.TWILIO_AUTH_TOKEN
     const twilioPhoneNumber = process.env.TWILIO_PHONE_NUMBER
@@ -68,10 +82,21 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({
         success: true,
         message: "SMS would be sent (Twilio not configured)",
+=======
+    const apiKey = process.env.FAST2SMS_API_KEY
+
+    if (!apiKey) {
+      console.warn("FAST2SMS_API_KEY not configured. SMS not sent.")
+      // Return success even without API key for development
+      return NextResponse.json({
+        success: true,
+        message: "SMS would be sent (API key not configured)",
+>>>>>>> fc84a3a1c2e0b6a753f8209b6b9c9e8516de6970
         smsContent: message,
       })
     }
 
+<<<<<<< HEAD
     const client = twilio(accountSid, authToken)
 
     const result = await client.messages.create({
@@ -89,6 +114,42 @@ export async function POST(request: NextRequest) {
     console.error("Twilio SMS error:", error)
     return NextResponse.json(
       { error: error instanceof Error ? error.message : "Failed to send SMS" },
+=======
+    // Call Fast2SMS API
+    const response = await fetch("https://www.fast2sms.com/dev/bulkV2", {
+      method: "POST",
+      headers: {
+        authorization: apiKey,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        route: "q",
+        message,
+        language: "english",
+        flash: 0,
+        numbers: cleanPhone,
+      }),
+    })
+
+    const result = await response.json()
+
+    if (!response.ok || result.return === false) {
+      console.error("Fast2SMS error:", result)
+      return NextResponse.json(
+        { error: result.message || "Failed to send SMS" },
+        { status: 500 }
+      )
+    }
+
+    return NextResponse.json({
+      success: true,
+      message: "SMS sent successfully",
+    })
+  } catch (error) {
+    console.error("SMS API error:", error)
+    return NextResponse.json(
+      { error: "Internal server error" },
+>>>>>>> fc84a3a1c2e0b6a753f8209b6b9c9e8516de6970
       { status: 500 }
     )
   }

@@ -1,118 +1,134 @@
-# CodeBlooded
-# HostelSync 🏫
+# 🏫 HostelSync
 
-**HostelSync** is a unified hostel management platform designed to simplify hostel operations for wardens, students, and administrators.
-It replaces manual registers and scattered communication with a centralized digital system.
+HostelSync is a **smart hostel management platform** designed to digitize and simplify hostel operations for students, wardens, and administrators.
+It eliminates manual registers, WhatsApp communication, and paperwork by providing a **centralized digital system** for managing hostel activities.
 
-Built during **TechKruti Hackathon**, the platform streamlines hostel processes such as gate pass approvals, attendance tracking, visitor logs, and mess feedback.
-
----
-
-## 🚀 Problem Statement
-
-Hostel management in many colleges still relies on **manual registers, paper-based approvals, and WhatsApp groups**.
-This leads to:
-
-* Poor record management
-* Delayed approvals for gate passes
-* Difficulty tracking attendance and visitors
-* Lack of structured mess feedback
-
-There is a need for a **centralized digital platform** to manage all hostel activities efficiently.
+The platform enables **students to request gate passes**, **wardens to approve or reject requests**, and **parents to receive notifications**, ensuring transparency, security, and efficient hostel management.
 
 ---
 
-## 💡 Solution
+# 📌 Problem Statement
 
-HostelSync provides a **single web-based dashboard** for hostel operations.
+Many college hostels still rely on **manual registers, paper approvals, and informal communication channels** to manage hostel activities such as gate passes, visitor logs, room allocation, and attendance.
 
-The system allows:
+This leads to several issues:
 
-* Students to request **digital gate passes**
-* Wardens to **approve or reject requests**
-* Parents to receive **SMS notifications**
-* Digital **visitor log management**
-* Mess menu feedback and voting
-* Real-time **room allocation tracking**
+* Lack of proper record management
+* Delayed approval processes
+* Difficulty tracking student movement
+* Communication gaps between wardens and parents
+* Inefficient hostel administration
 
----
-
-## ✨ Key Features
-
-* 📄 **Digital Gate Pass System**
-  Students can request gate passes online and wardens can approve them instantly.
-
-* 📊 **Attendance Management**
-  Track student entry/exit records digitally.
-
-* 👥 **Visitor Log System**
-  Record and manage visitor entries securely.
-
-* 🍽 **Mess Feedback & Voting**
-  Students can rate food and suggest menu changes.
-
-* 🏠 **Room Allocation Dashboard**
-  Wardens can monitor hostel room occupancy in real time.
+There is a need for a **digital platform that centralizes hostel management operations and improves communication and efficiency.**
 
 ---
 
-## 🛠 Tech Stack
+# 🚀 Features and Functionality
 
-**Frontend**
+### 🧑‍🎓 Student Dashboard
 
+* Submit gate pass requests
+* View request status
+* Track room information
+* Receive notifications
+
+### 🧑‍💼 Warden Dashboard
+
+* Approve or reject gate pass requests
+* Manage hostel rooms and student allocation
+* Monitor hostel activities in real time
+
+### 🏠 Room Management
+
+* Create and manage hostel rooms
+* Assign and remove students from rooms
+* Track room capacity and occupancy
+
+### 📩 SMS Notifications
+
+* Parents receive SMS alerts when gate passes are approved or rejected
+* Implemented using **Twilio SMS API**
+
+### 🔐 Role-Based Access
+
+* Separate dashboards for students and wardens
+* Secure authentication and controlled access
+
+---
+
+# 🛠 Tech Stack Used
+
+### Frontend
+
+* Next.js
 * React.js
 * Tailwind CSS
 
-**Backend**
+### Backend
 
-* Node.js
-* Express.js
+* Next.js API Routes
 
-**Database**
+### Database
 
 * Firebase Firestore
 
-**Deployment**
+### External Services
+
+* Twilio SMS API
+
+### Deployment
 
 * Vercel
 
 ---
 
-## ⚙ System Architecture
+# ⚙ Setup / Installation Instructions
 
-User Interface (React)
-↓
-API Layer (Node.js / Express)
-↓
-Firebase Firestore Database
-↓
-Admin Dashboard
+1. Clone the repository
+
+```bash
+git clone https://github.com/sujal-kalmegh/CodeBlooded.git
+```
+
+2. Navigate to the project folder
+
+```bash
+cd CodeBlooded
+```
+
+3. Install dependencies
+
+```bash
+npm install
+```
+
+4. Create a `.env.local` file and add the required environment variables
+
+```
+TWILIO_ACCOUNT_SID=your_account_sid
+TWILIO_AUTH_TOKEN=your_auth_token
+TWILIO_PHONE_NUMBER=your_twilio_number
+```
+
+5. Start the development server
+
+```bash
+npm run dev
+```
+
+6. Open the application in your browser
+
+```
+http://localhost:3000
+```
 
 ---
 
-## 📸 Demo
+# 👨‍💻 Team Details
 
-The platform demonstrates:
+**Team Name:** CodeBlooded
 
-* Gate pass request workflow
-* Admin approval dashboard
-* Mess feedback system
-* Visitor log management
-
----
-
-## 🔮 Future Enhancements
-
-* Mobile application for students
-* QR-based hostel entry system
-* AI-based attendance analysis
-* Smart mess demand prediction
-
----
-
-## 👨‍💻 Team
-
-**CodeBlooded**
+Team Members:
 
 * Harshal Waindeshkar
 * Sujal Kalmegh
@@ -121,6 +137,17 @@ The platform demonstrates:
 
 ---
 
-## 📜 License
+# 🔮 Future Scope
+
+* QR-based hostel entry and exit system
+* Mobile application for students and wardens
+* AI-based hostel attendance analytics
+* Real-time push notifications
+* Smart mess management system
+* Integration with college ERP systems
+
+---
+
+# 📄 License
 
 This project was developed for the **TechKruti Hackathon** and is intended for educational and demonstration purposes.
